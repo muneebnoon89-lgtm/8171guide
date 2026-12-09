@@ -1,0 +1,4 @@
+# 8171 Guide
+Private Urdu guide to BISP/Ehsaas 8171 eligibility and payment check. Not official. No CNIC collection.
+Current payment Rs 14,500/quarter (Dec 2026); Rs 18,000 announced Jan 2027, not yet paid. PMT cutoff 32 (37 disabled). SMS CNIC to 8171 or portal 8171.bisp.gov.pk. Helpline 0800-26477.
+Pages: index, payment-schedule, eligibility-pmt-score, registration-nser, waseela-e-taleem, nashonuma, benazir-sim, fraud-se-bachao, about, privacy, contact

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://8171guide.pages.dev/sitemap.xml
