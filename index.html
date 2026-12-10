@@ -27,6 +27,13 @@ summary{font-weight:700;color:var(--gd);cursor:pointer}
 footer{background:#0d2b1b;color:#cfe8d8;padding:34px 16px;margin-top:20px}
 .fwrap{max-width:1020px;margin:auto}.fwrap a{color:#ffd95e}
 .small{font-size:13px;color:var(--mut)}footer .small{color:#9fc3ab}
+.check{background:#fff;border:3px solid var(--g);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 8px 24px rgba(6,78,41,.12)}
+.check input{width:100%;font-size:22px;letter-spacing:2px;padding:14px;border:2px solid var(--line);border-radius:12px;text-align:center;font-weight:700}
+.check input:focus{outline:3px solid #bfe6cf;border-color:var(--g)}
+.checkbtn{display:block;width:100%;text-align:center;background:var(--g);color:#fff;font-weight:800;font-size:18px;padding:15px;border-radius:12px;border:0;cursor:pointer;margin:10px 0}
+.checkbtn.alt{background:#ffd95e;color:#17301f}.checkbtn.ghost{background:#fff;color:var(--gd);border:2px solid var(--g)}
+.check select{width:100%;font-size:16px;padding:12px;border:2px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
+.err{color:#b00020;font-weight:700}.q{margin:12px 0}.q label{display:block;font-weight:700;color:var(--gd)}
 .bottomnav{display:none}
 @media(max-width:700px){nav{display:none}.btn2{margin:10px 0 0}
 .bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:9}
@@ -36,11 +43,78 @@ body{padding-bottom:52px}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "8171 Check Online — Ehsaas Program / BISP Payment Check", "description": "8171 check online by CNIC: Ehsaas Program aur BISP payment check karne ka official tareeqa, SMS 8171, web portal, payment Rs 14,500 aur eligibility ki mukammal Urdu guide.", "inLanguage": "ur-PK", "author": {"@type": "Organization", "name": "8171 Guide"}, "publisher": {"@type": "Organization", "name": "8171 Guide"}, "dateModified": "2026-12-10"}</script></head><body>
 <header><div class="hwrap"><a class="logo" href="index.html">8171 <span>Guide</span></a><nav><a href="index.html">8171 Check</a><a href="payment-schedule.html">Payment</a><a href="eligibility-pmt-score.html">Eligibility</a><a href="registration-nser.html">Registration</a><a href="fraud-se-bachao.html">Fraud Se Bachao</a></nav></div></header>
 <section class="hero"><h1>8171 Check Online — Ehsaas Program / BISP Payment Check</h1><p>Apni eligibility aur BISP payment muft check karein. CNIC SMS karein 8171 par, ya official 8171 web portal use karein. Ye guide har step asan Urdu mein samjhati hai.</p><a class="btn" href="result-ka-matlab.html">Result Ka Matlab Samjhein</a><a class="btn2" href="payment-schedule.html">Payment Schedule</a></section>
-<main><section class="card"><h2>Short Jawab — 8171 Check Kaise Karein?</h2>
+<main><section class="check" id="check">
+<h2>Yahin Se Check Shuru Karein — CNIC Darj Karein</h2>
+<p>Apna 13-digit CNIC likhein. <b>Ye number sirf aapke mobile/browser mein rehta hai — humari website par bheja, save ya record NAHI hota.</b> Asli result sirf 8171 ke official SMS ya portal se ayega, yahan se koi result nahi banta.</p>
+<input id="cnic" inputmode="numeric" autocomplete="off" placeholder="35202-1234567-1" maxlength="15" aria-label="CNIC number">
+<p id="cnicErr" class="err" role="alert"></p>
+<div id="checkActions" hidden>
+<a id="smsBtn" class="checkbtn" href="#">📩 8171 Par SMS Bhejein (Muft)</a>
+<a class="checkbtn alt" href="https://8171.bisp.gov.pk" target="_blank" rel="noopener">Official Portal Par Check Karein ↗</a>
+<button type="button" id="copyBtn" class="checkbtn ghost">CNIC Copy Karein</button>
+<p class="small">SMS button dabane se aapki messages app khulegi, CNIC pehle se likha hoga — bas Send dabayein. Jawab 8171 se SMS mein ayega.</p>
+</div>
+<h3>8171 Ka Jawab Aa Gaya? Uska Matlab Samjhein</h3>
+<select id="resultSel" aria-label="8171 ka jawab chunein">
+<option value="">— Jo jawab aya, wo chunein —</option>
+<option value="eligible">Eligible / Ahal hain</option>
+<option value="not">Not Eligible / Ahal nahi</option>
+<option value="norecord">Record nahi mila</option>
+<option value="verify">Under Verification / Tasdeeq jaari hai</option>
+</select>
+<div id="resultOut"></div>
+<h3>Eligibility Self-Check (Sirf Andaza)</h3>
+<p class="small"><b>Note:</b> Ye sirf andaza hai, official result NAHI. Asli eligibility PMT score se tay hoti hai jo sirf BISP ke paas hai.</p>
+<div class="q"><label>Ghar ki mahana amdani kam hai (rozmarra kharch mushkil se poora hota hai)?</label>
+<select class="sq" data-good="yes"><option value="">Chunein</option><option value="yes">Haan</option><option value="no">Nahi</option></select></div>
+<div class="q"><label>Ghar mein koi sarkari mulazim ya pension lene wala hai?</label>
+<select class="sq" data-good="no"><option value="">Chunein</option><option value="yes">Haan</option><option value="no">Nahi</option></select></div>
+<div class="q"><label>Apni car, bara plot ya zyada zameen hai?</label>
+<select class="sq" data-good="no"><option value="">Chunein</option><option value="yes">Haan</option><option value="no">Nahi</option></select></div>
+<div class="q"><label>Ghar mein mazoor fard hai, ya khatoon bewah hain?</label>
+<select class="sq" data-good="yes"><option value="">Chunein</option><option value="yes">Haan</option><option value="no">Nahi</option></select></div>
+<button type="button" id="selfBtn" class="checkbtn">Andaza Dekhein</button>
+<div id="selfOut"></div>
+<div class="alert"><b>Wazeh Disclaimer:</b> Ye website BISP/government ki official website nahi hai. Yahan CNIC se koi eligibility result <b>nahi</b> banta aur CNIC kahin bheja/save nahi hota. Asli check sirf <b>8171 SMS</b> ya official portal <b>8171.bisp.gov.pk</b> se karein. Helpline: <b>0800-26477</b>.</div>
+</section>
+<script>
+(function(){
+var inp=document.getElementById('cnic'),err=document.getElementById('cnicErr'),act=document.getElementById('checkActions'),sms=document.getElementById('smsBtn');
+inp.addEventListener('input',function(){
+ var d=inp.value.replace(/\D/g,'').slice(0,13),f=d;
+ if(d.length>5)f=d.slice(0,5)+'-'+d.slice(5);
+ if(d.length>12)f=d.slice(0,5)+'-'+d.slice(5,12)+'-'+d.slice(12);
+ inp.value=f;
+ if(d.length===13){err.textContent='';act.hidden=false;sms.href='sms:8171?&body='+encodeURIComponent(d);}
+ else{act.hidden=true;err.textContent=d.length?('Abhi '+d.length+' digit hain, CNIC 13 digit ka hota hai.'):'';}
+});
+document.getElementById('copyBtn').addEventListener('click',function(){
+ var d=inp.value.replace(/\D/g,'');
+ if(navigator.clipboard)navigator.clipboard.writeText(d);
+ this.textContent='Copy Ho Gaya ✓';
+});
+var steps={
+ eligible:'<div class="ok"><b>Matlab:</b> Aap Benazir Kafaalat mein shamil hain.<br><b>Agla step:</b> Payment ka SMS 8171 se ane ka intezar karein, phir asal CNIC le kar bank/wallet se Rs 14,500 lein. <a href="payment-kahan-se-milegi.html">Payment kahan se milegi</a></div>',
+ not:'<div class="alert"><b>Matlab:</b> PMT score cutoff 32 se zyada hai (mazoor fard ho to 37).<br><b>Agla step:</b> Halaat badle hon to BISP tehsil office mein <a href="dynamic-survey-guide.html">dynamic survey</a> karwayein, muft hai.</div>',
+ norecord:'<div class="alert"><b>Matlab:</b> Ghar NSER survey mein darj nahi.<br><b>Agla step:</b> BISP tehsil office ja kar <a href="registration-nser.html">registration / survey</a> karwayein, CNIC aur B-Form sath le jayein.</div>',
+ verify:'<div class="ok"><b>Matlab:</b> Record ki tasdeeq jaari hai, faisla baqi hai.<br><b>Agla step:</b> Kuch haftay baad dobara 8171 se check karein. Zyada dair ho to helpline <b>0800-26477</b> ya tehsil office jayein. Kisi agent ko paisay na dein.</div>'};
+document.getElementById('resultSel').addEventListener('change',function(){
+ document.getElementById('resultOut').innerHTML=steps[this.value]||'';
+});
+document.getElementById('selfBtn').addEventListener('click',function(){
+ var qs=document.querySelectorAll('.sq'),score=0,answered=0;
+ qs.forEach(function(q){if(q.value){answered++;if(q.value===q.dataset.good)score++;}});
+ var out=document.getElementById('selfOut');
+ if(answered<qs.length){out.innerHTML='<p class="err">Pehle saaray sawalon ke jawab dein.</p>';return;}
+ var msg=score>=3?'Aapke jawabon se lagta hai ke aapke eligible hone ke chances <b>achay</b> hain — lekin ye sirf andaza hai.':'Aapke jawabon se chances <b>kam</b> lagte hain — lekin ye sirf andaza hai, PMT score hi final hai.';
+ out.innerHTML='<div class="ok">'+msg+'<br><b>Asli check:</b> Upar CNIC likh kar 8171 par SMS bhejein ya official portal use karein. Ye andaza official result NAHI hai.</div>';
+});
+})();
+</script><section class="card"><h2>Short Jawab — 8171 Check Kaise Karein?</h2>
 <p><b>Do official tareeqay hain, dono muft hain:</b></p><ol>
 <li><b>SMS:</b> Apna 13-digit CNIC number baghair dash ke likh kar <b>8171</b> par bhej dein. Jawab SMS mein eligibility bata di jayegi.</li>
 <li><b>Web Portal:</b> Official portal <b>8171.bisp.gov.pk</b> kholein, CNIC aur tasveer wala code darj karein, submit karein. (Official link is page ke aakhir mein diya hai, pehle poori guide parh lein.)</li></ol>
-<div class="ok">Hum is website par CNIC <b>nahi</b> mangte. Check hamesha official portal ya 8171 SMS se karein, taake aapka data mehfooz rahe.</div></section>
+<div class="ok">Upar wala check box CNIC kahin bhejata/save nahi karta, sirf SMS/portal tak pohchata hai. Asli result hamesha official 8171 se ata hai.</div></section>
 <section class="card"><h2>Abhi Ki Payment — December 2026</h2>
 <table><tr><th>Cheez</th><th>Detail</th></tr>
 <tr><td>Benazir Kafaalat payment</td><td><b>Rs 14,500 har 3 mahine</b> (March 2026 se)</td></tr>
